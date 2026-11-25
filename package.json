@@ -2,6 +2,7 @@
   "name": "TaskManager",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Учебный проект «Менеджер задач» от HTML Academy",
   "scripts": {
     "eslint": "eslint src/**/*.js",
@@ -12,6 +13,6 @@
     "eslint-config-htmlacademy": "0.5.2"
   },
   "engines": {
-    "node": "10"
+    "node": "16"
   }
 }

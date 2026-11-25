@@ -808,3 +808,33 @@ body {
   display: flex;
   justify-content: space-between;
 }
+
+.board__filter--active {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.board__no-tasks {
+  width: 100%;
+  margin: 0;
+  padding: 60px 0;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: #7b7b7b;
+}
+
+.board__reset {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 12px;
+}
+
+.board__reset a {
+  color: #7b7b7b;
+  text-decoration: underline;
+}
+
+.board__reset a:hover {
+  color: #000;
+}

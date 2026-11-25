@@ -1,52 +1,61 @@
-# Личный проект «Менеджер задач» [![Build status][travis-image]][travis-url]
+# TaskManager — менеджер задач (канбан)
 
-* Студент: [Роман Верещагин](https://up.htmlacademy.ru/ecmascript/10/user/479791).
-* Наставник: `Неизвестно`.
+Список задач в виде карточек: фильтры, сортировка, редактирование, теги, даты и повторы. Данные сохраняются в localStorage.
 
----
+**Демо:** <https://nothingvrs.github.io/479791-taskmanager-10/>
 
-_Не удаляйте и не изменяйте папки и файлы:_
-_`.editorconfig`, `.gitattributes`, `.gitignore`, `.travis.yml`, `package.json`._
+![Доска задач](screenshots/board.png)
 
----
+## Стек
 
-### Памятка
+- HTML5, CSS (макет HTML Academy)
+- Ванильный JS (ES-модули без сборщика): компоненты-шаблоны, состояние приложения, делегирование событий, localStorage
 
-#### 1. Зарегистрируйтесь на Гитхабе
+## Что реализовано
 
-Если у вас ещё нет аккаунта на [github.com](https://github.com/join), скорее зарегистрируйтесь.
+- Доска задач с карточками: цвет, текст, дата/время, дни повтора, хештеги
+- Фильтры со счётчиками: All, Overdue, Today, Favorites, Repeating, Tags, Archive
+- Сортировка: по умолчанию, по дате ↑/↓
+- Карточка: edit, archive/restore, favorites
+- Форма редактирования: текст, цвет (5 вариантов), дата (datetime-local), дни повтора (пн–вс), хештеги (добавление по Enter, удаление)
+- Создание задачи через «+ ADD NEW TASK», удаление/отмена, кнопка «load more»
+- Пустое состояние для фильтров без задач, подсветка просроченных задач
+- Сохранение задач в localStorage + сброс к демо-данным
 
-#### 2. Создайте форк
+## Данные
 
-Откройте репозиторий и нажмите кнопку «Fork» в правом верхнем углу. Репозиторий из Академии будет скопирован в ваш аккаунт.
+Задачи хранятся в localStorage (`taskmanager-tasks`); при первом запуске подставляется демо-набор из `src/mock-data.js` (15 задач, включая архивные). Ссылка «reset demo data» внизу доски возвращает демо-набор.
 
-<img width="769" alt="Press 'Fork'" src="https://cloud.githubusercontent.com/assets/259739/20264045/a1ddbf40-aa7a-11e6-9a1a-724a1c0123c8.png">
-
-Получится вот так:
-
-<img width="769" alt="Forked" src="https://cloud.githubusercontent.com/assets/259739/20264122/f63219a6-aa7a-11e6-945a-89818fc7c014.png">
-
-#### 3. Клонируйте репозиторий на свой компьютер
-
-Будьте внимательны: нужно клонировать свой репозиторий (форк), а не репозиторий Академии. Также обратите внимание, что клонировать репозиторий нужно через SSH, а не через HTTPS. Нажмите зелёную кнопку в правой части экрана, чтобы скопировать SSH-адрес вашего репозитория:
-
-<img width="769" alt="SSH" src="https://cloud.githubusercontent.com/assets/259739/20264180/42704126-aa7b-11e6-9ab4-73372b812a53.png">
-
-Клонировать репозиторий можно так:
+## Структура
 
 ```
-git clone SSH-адрес_вашего_форка
+index.html            разметка страницы (SVG-волна для карточек)
+src/
+  main.js             контроллер: рендер, делегирование событий, синхронизация формы
+  state.js            состояние и операции: CRUD, фильтры, сортировка, localStorage
+  mock-data.js        демо-задачи
+  utils.js            даты, escapeHtml, помощники
+  components/
+    menu.js           меню (+ ADD NEW TASK / TASKS)
+    filters.js        фильтры со счётчиками
+    board.js          доска: сортировка, список, load more
+    task-card.js      карточка задачи
+    task-edit.js      форма создания/редактирования
+css/, fonts/, img/    стили и ресурсы макета
+markup/               эталонная разметка макета HTML Academy
 ```
 
-Команда клонирует репозиторий на ваш компьютер и подготовит всё необходимое для старта работы.
+## Запуск
 
-#### 4. Начинайте обучение!
+Сайт статический, но использует ES-модули — открывайте через любой локальный сервер, например:
 
----
+```
+npx serve .
+```
 
-<a href="https://htmlacademy.ru/intensive/ecmascript"><img align="left" width="50" height="50" title="HTML Academy" src="https://up.htmlacademy.ru/static/img/intensive/ecmascript/logo-for-github.svg"></a>
+Либо задеплоен на GitHub Pages по ссылке выше.
 
-Репозиторий создан для обучения на интенсивном онлайн‑курсе «[Профессиональный JavaScript, уровень 2](https://htmlacademy.ru/intensive/ecmascript)» от [HTML Academy](https://htmlacademy.ru).
+## Учебный проект
 
-[travis-image]: https://travis-ci.com/htmlacademy-ecmascript/479791-taskmanager-10.svg?branch=master
-[travis-url]: https://travis-ci.com/htmlacademy-ecmascript/479791-taskmanager-10
+Курс «[Профессиональный JavaScript, уровень 2](https://htmlacademy.ru/intensive/ecmascript)», HTML Academy.
+Автор: [Роман Верещагин](https://github.com/Nothingvrs).
