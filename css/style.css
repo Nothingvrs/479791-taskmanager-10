@@ -25,8 +25,20 @@
   font-style: normal;
 }
 
+:root {
+  --accent: #2e9e4f;
+  --accent-dark: #247a3d;
+  --text-muted: #5c7d66;
+  --disabled: #dfe9e2;
+  --inactive: #b9cfc1;
+  --card-shadow: rgba(46, 158, 79, 0.14);
+  --page-bg: #f2f9f4;
+}
+
 body {
   font-family: "HelveticaNeueCyr", Arial, sans-serif;
+  background-color: var(--page-bg);
+  color: #223229;
 }
 
 .container {
@@ -74,6 +86,9 @@ body {
   line-height: 23px;
   margin-top: 0;
   margin-bottom: 0;
+  color: var(--accent-dark);
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 .control__label {
   font-size: 16px;
@@ -89,11 +104,11 @@ body {
   transition: opacity 0.3s ease-out;
 }
 .control__input:checked + .control__label {
-  text-shadow: 1px 0 0 #000000;
+  text-shadow: 1px 0 0 var(--accent);
 }
 .control__input:checked + .control__label:hover {
   opacity: 1;
-  text-shadow: 1px 0 0 #000000;
+  text-shadow: 1px 0 0 var(--accent);
   cursor: inherit;
 }
 .control__label--new-task {
@@ -105,7 +120,7 @@ body {
   height: 40px;
   max-height: 40px;
   box-sizing: border-box;
-  border: 3px solid #000000;
+  border: 3px solid var(--accent);
   font-size: 16px;
   font-weight: bold;
   color: inherit;
@@ -115,7 +130,7 @@ body {
 }
 .search__input::placeholder {
   font-weight: normal;
-  color: #e7e3e3;
+  color: var(--disabled);
   font-size: 16px;
 }
 
@@ -133,14 +148,14 @@ body {
   transition: opacity 0.2s ease-out;
 }
 .filter__input:not(:disabled):checked + .filter__label {
-  text-shadow: 1px 0 0 #000000;
+  text-shadow: 1px 0 0 var(--accent);
 }
 .filter__input:not(:disabled):checked + .filter__label:hover {
-  text-shadow: 1px 0 0 #000000;
+  text-shadow: 1px 0 0 var(--accent);
   opacity: 1;
 }
 .filter__input:disabled + .filter__label {
-  color: #e7e3e3;
+  color: var(--disabled);
 }
 
 .board__filter-list {
@@ -152,7 +167,7 @@ body {
   margin-right: 24px;
   outline: none;
   text-decoration: none;
-  color: #000;
+  color: var(--accent);
 }
 
 .board__filter:hover,
@@ -177,15 +192,15 @@ body {
   display: flex;
   justify-content: center;
   background-color: transparent;
-  border: 1px solid #000000;
+  border: 1px solid var(--accent);
   text-transform: uppercase;
-  box-shadow: 0 9px 38px 0 rgba(2, 2, 2, 0.15);
+  box-shadow: 0 9px 38px 0 var(--card-shadow);
   cursor: pointer;
   margin-top: auto;
   outline: none;
 }
 .load-more:hover {
-  background-color: rgba(0, 0, 0, 0.1);
+  background-color: rgba(46, 158, 79, 0.12);
   opacity: 0.8;
 }
 
@@ -205,7 +220,7 @@ body {
   flex-direction: column;
   padding: 7px 15px;
   box-sizing: border-box;
-  box-shadow: 0 9px 38px 0 rgba(0, 17, 45, 0.12);
+  box-shadow: 0 9px 38px 0 var(--card-shadow);
   background-color: #ffffff;
   outline: 0;
 }
@@ -215,8 +230,8 @@ body {
 .card__inner:hover {
   outline: 10px solid white;
   transition: outline-width 0.2s ease-in-out;
-  box-shadow: 0 -14px 38px 0 rgba(35, 113, 245, 0.07),
-    0 14px 38px 0 rgba(35, 113, 245, 0.07);
+  box-shadow: 0 -14px 38px 0 rgba(46, 158, 79, 0.12),
+    0 14px 38px 0 rgba(46, 158, 79, 0.12);
   z-index: 1;
 }
 .card__control {
@@ -249,7 +264,7 @@ body {
   margin-right: auto;
 }
 .card__btn--disabled {
-  color: #e7e3e3;
+  color: var(--disabled);
 }
 .card__color-bar {
   width: 100%;
@@ -302,7 +317,7 @@ body {
   position: relative;
 }
 .card__text {
-  border: 1px solid rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(46, 158, 79, 0.25);
   margin: 0;
   resize: none;
   height: 98px;
@@ -316,10 +331,10 @@ body {
   border-color: transparent;
 }
 .card__text:focus {
-  border-color: #000000;
+  border-color: var(--accent);
 }
 .card__text::placeholder {
-  color: rgba(0, 0, 0, 0.3);
+  color: rgba(46, 158, 79, 0.45);
 }
 .card__settings {
   display: flex;
@@ -447,11 +462,11 @@ body {
   bottom: auto;
   z-index: 2;
   min-height: 450px;
-  border: 1px solid #000000;
+  border: 1px solid var(--accent);
   padding-bottom: 15px;
 }
 .card--edit .card__inner:hover {
-  box-shadow: 0 9px 38px 0 rgba(0, 17, 45, 0.12);
+  box-shadow: 0 9px 38px 0 var(--card-shadow);
   outline: 0;
 }
 .card--edit .card__control {
@@ -467,7 +482,7 @@ body {
   display: flex;
   padding-bottom: 10px;
   margin-bottom: 9px;
-  border-bottom: 2px solid #000000;
+  border-bottom: 2px solid var(--accent);
 }
 .card--edit .card__img {
   position: static;
@@ -486,7 +501,7 @@ body {
   font-size: 11px;
   width: 100%;
   margin-bottom: 10px;
-  border-bottom: 1px solid #000000;
+  border-bottom: 1px solid var(--accent);
 }
 .card--edit .card__repeat-toggle {
   display: flex;
@@ -499,7 +514,7 @@ body {
   border: 0;
   outline: none;
   cursor: pointer;
-  border-bottom: 1px solid #000000;
+  border-bottom: 1px solid var(--accent);
   background-color: transparent;
 }
 .card__repeat-toggle:hover {
@@ -511,7 +526,7 @@ body {
 .card--edit .card__dates {
   flex-direction: column;
   align-items: flex-start;
-  border-bottom: 2px solid #000000;
+  border-bottom: 2px solid var(--accent);
   margin-bottom: 10px;
 }
 .card--edit .card__date-deadline-toggle {
@@ -526,7 +541,7 @@ body {
   text-align: left;
   cursor: pointer;
   margin-bottom: 10px;
-  border-bottom: 1px solid #000000;
+  border-bottom: 1px solid var(--accent);
   outline: none;
   background-color: transparent;
 }
@@ -541,9 +556,9 @@ body {
   position: relative;
   background-color: transparent;
   border-radius: 10px;
-  border: 1px solid #000000;
+  border: 1px solid var(--accent);
   padding: 3px 15px 2px 7px;
-  color: #000000;
+  color: var(--accent);
   margin: 0 6px 5px 0;
   outline: none;
   cursor: pointer;
@@ -551,7 +566,7 @@ body {
 }
 .card--edit .card__hashtag-name:hover {
   opacity: 0.7;
-  background-color: rgba(0, 0, 0, 0.1);
+  background-color: rgba(46, 158, 79, 0.12);
 }
 .card__hashtag-inner {
   position: relative;
@@ -589,16 +604,16 @@ body {
   display: flex;
   width: 100%;
   border: 0;
-  border-bottom: 2px solid #000000;
+  border-bottom: 2px solid var(--accent);
   outline: none;
   font-size: 12px;
 }
 .card--edit .card__hashtag-input::placeholder {
   font-size: 10px;
-  color: #000000;
+  color: var(--text-muted);
 }
 .card--edit .card__hashtag-input:focus {
-  border-color: #0c5cdd;
+  border-color: var(--accent-dark);
 }
 .card--edit .card__colors-inner {
   order: 3;
@@ -683,16 +698,16 @@ body {
   width: 20px;
   height: 20px;
   font-size: 12px;
-  border: 1px solid #e3dede;
-  color: #e3dede;
+  border: 1px solid var(--inactive);
+  color: var(--inactive);
   cursor: pointer;
 }
 .card--edit .card__repeat-day:hover {
-  background-color: rgba(227, 222, 222, 0.2);
+  background-color: rgba(46, 158, 79, 0.12);
 }
 .card__repeat-day-input:checked + .card__repeat-day {
-  color: #000000;
-  border-color: #000000;
+  color: var(--accent);
+  border-color: var(--accent);
 }
 .card--edit .card__status-btns {
   display: flex;
@@ -702,7 +717,7 @@ body {
 .card--edit .card__save {
   display: flex;
   justify-content: center;
-  border: 1px solid #000000;
+  border: 1px solid var(--accent);
   font-size: 14px;
   padding: 5px 0;
   text-transform: uppercase;
@@ -710,7 +725,7 @@ body {
   background-color: transparent;
 }
 .card__save:hover {
-  background-color: rgba(0, 0, 0, 0.1);
+  background-color: rgba(46, 158, 79, 0.12);
 }
 .card--edit .card__delete {
   display: flex;
@@ -754,7 +769,7 @@ body {
   font-size: 16px;
   text-transform: uppercase;
   padding-bottom: 12px;
-  border-bottom: 2px solid #000000;
+  border-bottom: 2px solid var(--accent);
   margin-bottom: 30px;
 }
 .result__count {
@@ -776,7 +791,7 @@ body {
 .statistic__line {
   display: flex;
   padding-bottom: 20px;
-  border-bottom: 5px solid #000000;
+  border-bottom: 5px solid var(--accent);
 }
 .statistic__period {
   width: 230px;
@@ -794,10 +809,10 @@ body {
 .statistic__period-input {
   padding: 8px 0 4px 20px;
   margin: 0;
-  border: 1px solid #000000;
+  border: 1px solid var(--accent);
   font-size: 14px;
   width: 100%;
-  color: #000000;
+  color: inherit;
 }
 .statistic__period-result {
   font-size: 14px;
@@ -821,7 +836,7 @@ body {
   text-align: center;
   font-size: 22px;
   font-weight: 700;
-  color: #7b7b7b;
+  color: var(--text-muted);
 }
 
 .board__reset {
@@ -831,10 +846,10 @@ body {
 }
 
 .board__reset a {
-  color: #7b7b7b;
+  color: var(--text-muted);
   text-decoration: underline;
 }
 
 .board__reset a:hover {
-  color: #000;
+  color: var(--accent);
 }

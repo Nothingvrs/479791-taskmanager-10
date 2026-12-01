@@ -1,6 +1,24 @@
 export const COLORS = [`black`, `yellow`, `blue`, `green`, `pink`];
 
+export const COLOR_LABELS = {
+  black: `чёрный`,
+  yellow: `жёлтый`,
+  blue: `синий`,
+  green: `зелёный`,
+  pink: `розовый`,
+};
+
 export const WEEK_DAYS = [`mo`, `tu`, `we`, `th`, `fr`, `sa`, `su`];
+
+export const WEEK_DAY_LABELS = {
+  mo: `пн`,
+  tu: `вт`,
+  we: `ср`,
+  th: `чт`,
+  fr: `пт`,
+  sa: `сб`,
+  su: `вс`,
+};
 
 export const makeId = () =>
   Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -36,8 +54,8 @@ export const isToday = (dueDate) =>
 export const formatCardDate = (dueDate) => {
   const date = new Date(dueDate);
   return {
-    date: date.toLocaleDateString(`en-GB`, {day: `numeric`, month: `long`}),
-    time: date.toLocaleTimeString(`en-US`, {hour: `numeric`, minute: `2-digit`}),
+    date: date.toLocaleDateString(`ru-RU`, {day: `numeric`, month: `long`}),
+    time: date.toLocaleTimeString(`ru-RU`, {hour: `numeric`, minute: `2-digit`}),
   };
 };
 

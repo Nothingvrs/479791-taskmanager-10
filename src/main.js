@@ -62,7 +62,7 @@ const syncDraftFromForm = () => {
 const render = () => {
   mainElement.innerHTML = `
     <section class="main__control control container">
-      <h1 class="control__title">TASKMANAGER</h1>
+      <h1 class="control__title">МЕНЕДЖЕР ЗАДАЧ</h1>
       ${createMenuTemplate(state.menu)}
     </section>
     ${createFilterTemplate(getFilterCounts(), state.filter)}

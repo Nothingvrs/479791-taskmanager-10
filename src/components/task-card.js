@@ -55,12 +55,12 @@ export const createTaskCardTemplate = (task) => {
                   <button type="button" class="card__btn card__btn--edit" data-action="edit" data-id="${
                     task.id
                   }">
-                    edit
+                    редактировать
                   </button>
                   <button type="button" class="card__btn card__btn--archive" data-action="archive" data-id="${
                     task.id
                   }">
-                    ${isArchive ? `restore` : `archive`}
+                    ${isArchive ? `восстановить` : `в архив`}
                   </button>
                   <button
                     type="button"
@@ -68,7 +68,7 @@ export const createTaskCardTemplate = (task) => {
                     data-action="favorite"
                     data-id="${task.id}"
                   >
-                    favorites
+                    в избранное
                   </button>
                 </div>
 

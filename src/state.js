@@ -6,19 +6,19 @@ const STORAGE_KEY = `taskmanager-tasks`;
 export const PAGE_SIZE = 8;
 
 export const FILTERS = [
-  {id: `all`, label: `All`},
-  {id: `overdue`, label: `Overdue`},
-  {id: `today`, label: `Today`},
-  {id: `favorites`, label: `Favorites`},
-  {id: `repeating`, label: `Repeating`},
-  {id: `tags`, label: `Tags`},
-  {id: `archive`, label: `Archive`},
+  {id: `all`, label: `Все`},
+  {id: `overdue`, label: `Просроченные`},
+  {id: `today`, label: `Сегодня`},
+  {id: `favorites`, label: `Избранные`},
+  {id: `repeating`, label: `Повторяющиеся`},
+  {id: `tags`, label: `Теги`},
+  {id: `archive`, label: `Архив`},
 ];
 
 export const SORTS = [
-  {id: `default`, label: `SORT BY DEFAULT`},
-  {id: `date-up`, label: `SORT BY DATE up`},
-  {id: `date-down`, label: `SORT BY DATE down`},
+  {id: `default`, label: `Сортировка по умолчанию`},
+  {id: `date-up`, label: `Сортировка по дате ↑`},
+  {id: `date-down`, label: `Сортировка по дате ↓`},
 ];
 
 const filterTasks = {

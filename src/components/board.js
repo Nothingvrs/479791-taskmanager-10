@@ -31,13 +31,17 @@ export const createBoardTemplate = ({tasks, total, sort, shownCount, editingId, 
   const emptyMessage =
     !isNew && tasks.length === 0
       ? `<p class="board__no-tasks">
-           ${total === 0 ? `Click «+ ADD NEW TASK» to create your first task.` : `No tasks match this filter.`}
+           ${
+             total === 0
+               ? `Нажмите «+ ДОБАВИТЬ ЗАДАЧУ», чтобы создать свою первую задачу.`
+               : `Нет задач по этому фильтру.`
+           }
          </p>`
       : ``;
 
   const loadMore =
     shownCount < tasks.length
-      ? `<button class="load-more" type="button" data-action="load-more">load more</button>`
+      ? `<button class="load-more" type="button" data-action="load-more">показать ещё</button>`
       : ``;
 
   return `<section class="board container">
@@ -45,7 +49,7 @@ export const createBoardTemplate = ({tasks, total, sort, shownCount, editingId, 
             <div class="board__tasks">${newTaskCard}${cards}${emptyMessage}</div>
             ${loadMore}
             <p class="board__reset">
-              <a href="#" data-action="reset">reset demo data</a>
+              <a href="#" data-action="reset">сбросить демо-данные</a>
             </p>
           </section>`;
 };

@@ -1,4 +1,11 @@
-import {COLORS, WEEK_DAYS, escapeHtml, toDatetimeLocalValue} from '../utils.js';
+import {
+  COLORS,
+  COLOR_LABELS,
+  WEEK_DAYS,
+  WEEK_DAY_LABELS,
+  escapeHtml,
+  toDatetimeLocalValue,
+} from '../utils.js';
 
 export const createTaskEditTemplate = (draft, uid, isNew) => {
   const {text, color, hasDate, dueDate, hasRepeat, repeatingDays, hashtags} = draft;
@@ -25,7 +32,7 @@ export const createTaskEditTemplate = (draft, uid, isNew) => {
                 value="${day}"
                 ${repeatingDays[day] ? `checked` : ``}
               />
-              <label class="card__repeat-day" for="repeat-${day}-${uid}">${day}</label>`
+              <label class="card__repeat-day" for="repeat-${day}-${uid}">${WEEK_DAY_LABELS[day]}</label>`
   ).join(`\n`);
 
   const hashtagItems = hashtags
@@ -38,7 +45,7 @@ export const createTaskEditTemplate = (draft, uid, isNew) => {
                     data-action="hashtag-delete"
                     data-tag="${escapeHtml(tag)}"
                   >
-                    delete
+                    удалить
                   </button>
                 </span>`
     )
@@ -54,7 +61,7 @@ export const createTaskEditTemplate = (draft, uid, isNew) => {
                 ${color === item ? `checked` : ``}
               />
               <label for="color-${item}-${uid}" class="card__color card__color--${item}"
-                >${item}</label
+                >${COLOR_LABELS[item]}</label
               >`
   ).join(`\n`);
 
@@ -73,7 +80,7 @@ export const createTaskEditTemplate = (draft, uid, isNew) => {
                   <label>
                     <textarea
                       class="card__text"
-                      placeholder="Start typing your text here..."
+                      placeholder="Введите текст задачи..."
                       name="text"
                       required
                     >${escapeHtml(text)}</textarea>
@@ -88,7 +95,7 @@ export const createTaskEditTemplate = (draft, uid, isNew) => {
                         type="button"
                         data-action="date-toggle"
                       >
-                        date: <span class="card__date-status">${hasDate ? `yes` : `no`}</span>
+                        дата: <span class="card__date-status">${hasDate ? `да` : `нет`}</span>
                       </button>
 
                       ${dateFieldset}
@@ -98,8 +105,8 @@ export const createTaskEditTemplate = (draft, uid, isNew) => {
                         type="button"
                         data-action="repeat-toggle"
                       >
-                        repeat:<span class="card__repeat-status">${
-                          hasRepeat ? `yes` : `no`
+                        повтор:<span class="card__repeat-status">${
+                          hasRepeat ? `да` : `нет`
                         }</span>
                       </button>
 
@@ -116,22 +123,22 @@ export const createTaskEditTemplate = (draft, uid, isNew) => {
                           type="text"
                           class="card__hashtag-input"
                           name="hashtag-input"
-                          placeholder="Type new hashtag here"
+                          placeholder="Введите новый хэштег"
                         />
                       </label>
                     </div>
                   </div>
 
                   <div class="card__colors-inner">
-                    <h3 class="card__colors-title">Color</h3>
+                    <h3 class="card__colors-title">Цвет</h3>
                     <div class="card__colors-wrap">${colorInputs}</div>
                   </div>
                 </div>
 
                 <div class="card__status-btns">
-                  <button class="card__save" type="submit">save</button>
+                  <button class="card__save" type="submit">сохранить</button>
                   <button class="card__delete" type="button" data-action="delete">${
-                    isNew ? `cancel` : `delete`
+                    isNew ? `отмена` : `удалить`
                   }</button>
                 </div>
               </div>

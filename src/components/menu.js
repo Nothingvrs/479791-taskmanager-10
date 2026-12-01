@@ -11,7 +11,7 @@ export const createMenuTemplate = (menu) => {
             <label
               for="control__new-task"
               class="control__label control__label--new-task"
-              >+ ADD NEW TASK</label
+              >+ ДОБАВИТЬ ЗАДАЧУ</label
             >
             <input
               type="radio"
@@ -21,6 +21,6 @@ export const createMenuTemplate = (menu) => {
               value="tasks"
               ${menu === `tasks` ? `checked` : ``}
             />
-            <label for="control__task" class="control__label">TASKS</label>
+            <label for="control__task" class="control__label">ЗАДАЧИ</label>
           </section>`;
 };
